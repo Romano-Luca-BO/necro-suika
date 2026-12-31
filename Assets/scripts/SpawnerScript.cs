@@ -12,6 +12,7 @@ public class SpawnerScript : MonoBehaviour
     bool pause = false;
     [SerializeField] List<GameObject> SpawnableObjects;
     [SerializeField] GameObject LeftLimit, RightLimit, endgameCanvas;
+    [SerializeField] float DropLimitOffset;
     Vector3 mousePosition;
     int currentID = 0, score = -1, maxscore = 0, toSpawn = 0;
     [SerializeField, Tooltip("Unit shrink speed must be bigger than grow speed")] float unitScaleSpeed = 1, unitShrinkSpeed = 1, unitGrowSpeed = 1;
@@ -86,7 +87,7 @@ public class SpawnerScript : MonoBehaviour
 
     public void OnClick(InputAction.CallbackContext context)
     {
-        if (isPaused())
+        if (isPaused() || getMousePosition().x != Mathf.Clamp(getMousePosition().x, LeftLimit.transform.position.x- DropLimitOffset, RightLimit.transform.position.x+ DropLimitOffset))
         {
             return;
         }

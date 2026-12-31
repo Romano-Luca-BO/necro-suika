@@ -166,10 +166,10 @@ public class unit : MonoBehaviour
     }
     public bool StartDrop()
     {
+        mousePosition = spawner.getMousePosition();
         if (dropReady)
         {
             StartingStatic = false;
-            mousePosition = spawner.getMousePosition();
             Vector3 newpos = new Vector3(Mathf.Clamp(mousePosition.x, LeftLimit.transform.position.x, RightLimit.transform.position.x), RightLimit.transform.position.y, transform.position.z); 
             transform.position = newpos;
             setDynamic();

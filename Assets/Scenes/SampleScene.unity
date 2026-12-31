@@ -465,6 +465,7 @@ MonoBehaviour:
   LeftLimit: {fileID: 544902137}
   RightLimit: {fileID: 919127018}
   endgameCanvas: {fileID: 1870967511}
+  DropLimitOffset: 0.3
   unitScaleSpeed: 2
   unitShrinkSpeed: 1.2
   unitGrowSpeed: 1
@@ -787,6 +788,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -906,12 +908,30 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.005314867, y: -0.6840616, z: -10}
-  m_LocalScale: {x: 0.074752, y: 0.32326522, z: 1}
+  m_LocalPosition: {x: 0, y: -0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2062531921}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26299aa661eda8743a8165f737f4438a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManualCamera
+  Limit: {fileID: 919127020}
+  MaxSpeed: 3
+  AccelerationPerSecond: 0.5
+  TimeToReset: 20
+  Sensitivity: 0.5
+  DecelerationDistanceFactor: 0.3
 --- !u!1 &544902137
 GameObject:
   m_ObjectHideFlags: 0
@@ -997,7 +1017,7 @@ Transform:
   m_GameObject: {fileID: 544902137}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.66, y: 4.91, z: 0}
+  m_LocalPosition: {x: -4.66, y: 3.5483606, z: 0}
   m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1251,7 +1271,7 @@ Transform:
   m_GameObject: {fileID: 919127018}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.34676704, y: 0.90317065, z: 0}
+  m_LocalPosition: {x: 0.34676704, y: 0.463, z: 0}
   m_LocalScale: {x: 0.00007475202, y: 0.0003232652, z: 0.001}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2910,7 +2930,6 @@ Transform:
   m_LocalScale: {x: 13.377568, y: 3.0934353, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 519420032}
   - {fileID: 919127020}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2928,7 +2947,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraLift
   AscendAmount: 4
   DescendAmount: 2
-  SlideSpeedMult: 1
+  SlideSpeedMult: 3
 --- !u!1 &2107164048
 GameObject:
   m_ObjectHideFlags: 0
@@ -3235,6 +3254,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 619394802}
+  - {fileID: 519420032}
   - {fileID: 1206011189}
   - {fileID: 951018969604462190}
   - {fileID: 202861340}
